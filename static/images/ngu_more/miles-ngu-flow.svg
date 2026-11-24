@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 680" width="680" height="680" font-family="et-book, Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif" role="img" class="miles-flow-svg">
+<title>Sample flow in Miles, standard and with Never Give Up</title>
+<desc>A prompt is submitted to the inference loop, which generates K samples. If any sample failed during generation, the unused-samples handler drops the samples and may retry the prompt. If all samples are wrong there is no GRPO gradient and the group is dropped. Otherwise the group enters the buffer of training batches. In the training loop, a group that is too stale goes to the unused-samples handler; otherwise it is trained on. With Never Give Up, a group whose samples are all wrong is saved to a buffer of earlier attempts and the same prompt is retried until the budget is spent. A failed generation retries the prompt if it has earlier attempts. Earlier attempts merge into a kept group before the buffer of training batches, and in training a too-stale group has its stale attempts pruned and trains on the rest, retrying the prompt if the newest attempt is stale too.</desc>
+<defs><marker id="mf-arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#111"/></marker><marker id="mf-arrow-coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#d85a30"/></marker><marker id="mf-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#378add"/></marker></defs>
+<rect x="20" y="64" width="640" height="284" rx="14" fill="#f3f1e7" stroke="#d3d0c2" stroke-width="1"/>
+<text x="636" y="88" font-size="16" fill="#111" text-anchor="end" dominant-baseline="central">Inference loop</text>
+<rect x="20" y="440" width="640" height="192" rx="14" fill="#f3f1e7" stroke="#d3d0c2" stroke-width="1"/>
+<text x="636" y="458" font-size="16" fill="#111" text-anchor="end" dominant-baseline="central">Training loop</text>
+<text x="180" y="40" font-size="17" fill="#111" text-anchor="middle" dominant-baseline="central">Submit prompt for generation</text>
+<path d="M180 52 L180 128" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<g>
+<rect x="40" y="132" width="280" height="44" rx="7" fill="#fffff8" stroke="#555" stroke-width="1"/>
+<text x="180.0" y="154.0" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Generate K samples</text>
+</g>
+<path d="M180 176 L180 200" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<g>
+<rect x="40" y="204" width="280" height="44" rx="7" fill="#fffff8" stroke="#555" stroke-width="1"/>
+<text x="180.0" y="226.0" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Any sample failed during generation?</text>
+</g>
+<text x="348" y="214" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">yes</text>
+<path d="M320 226 L376 226" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<path d="M180 248 L180 272" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<text x="196" y="262" font-size="14" font-style="italic" fill="#555" text-anchor="start" dominant-baseline="central">no</text>
+<g>
+<rect x="40" y="276" width="280" height="56" rx="7" fill="#fffff8" stroke="#555" stroke-width="1"/>
+<text x="180.0" y="295" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Are all samples wrong?</text>
+<text x="180.0" y="315" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">No GRPO gradient</text>
+</g>
+<text x="348" y="292" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">yes</text>
+<path d="M320 304 L376 304" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<path d="M180 332 L180 374" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<text x="196" y="342" font-size="14" font-style="italic" fill="#555" text-anchor="start" dominant-baseline="central">no</text>
+<g>
+<rect x="40" y="378" width="280" height="44" rx="7" fill="#fffff8" stroke="#555" stroke-width="1"/>
+<text x="180.0" y="400.0" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Buffer of training batches</text>
+</g>
+<path d="M180 422 L180 480" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<g>
+<rect x="40" y="484" width="280" height="56" rx="7" fill="#fffff8" stroke="#555" stroke-width="1"/>
+<text x="180.0" y="503" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Too stale?</text>
+<text x="180.0" y="523" font-size="12.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#555" text-anchor="middle" dominant-baseline="central">--max-weight-staleness</text>
+</g>
+<text x="348" y="500" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">yes</text>
+<path d="M320 512 L376 512" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<path d="M180 540 L180 564" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
+<text x="196" y="554" font-size="14" font-style="italic" fill="#555" text-anchor="start" dominant-baseline="central">no</text>
+<g>
+<rect x="40" y="568" width="280" height="44" rx="7" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+<text x="180.0" y="590.0" font-size="16" fill="#085041" text-anchor="middle" dominant-baseline="central">Train on group</text>
+</g>
+<path class="og" d="M640 226 L670 226 L670 40 L300 40" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mf-arrow-coral)"/>
+<path class="og" d="M640 512 L670 512 L670 226" fill="none" stroke="#d85a30" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text class="og" x="480" y="26" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">retry</text>
+<g class="og">
+<rect x="380" y="190" width="260" height="72" rx="7" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+<text x="510.0" y="209" font-size="16" fill="#712b13" text-anchor="middle" dominant-baseline="central">Unused-samples handler</text>
+<text x="510.0" y="229" font-size="14" font-style="italic" fill="#993c1d" text-anchor="middle" dominant-baseline="central">Drop these samples,</text>
+<text x="510.0" y="245" font-size="14" font-style="italic" fill="#993c1d" text-anchor="middle" dominant-baseline="central">potentially retry the prompt</text>
+</g>
+<g class="og">
+<rect x="380" y="282" width="260" height="44" rx="7" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+<text x="510.0" y="304.0" font-size="16" fill="#712b13" text-anchor="middle" dominant-baseline="central">Dropped</text>
+</g>
+<g class="og">
+<rect x="380" y="476" width="260" height="72" rx="7" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+<text x="510.0" y="495" font-size="16" fill="#712b13" text-anchor="middle" dominant-baseline="central">Unused-samples handler</text>
+<text x="510.0" y="515" font-size="14" font-style="italic" fill="#993c1d" text-anchor="middle" dominant-baseline="central">Drop these samples,</text>
+<text x="510.0" y="531" font-size="14" font-style="italic" fill="#993c1d" text-anchor="middle" dominant-baseline="central">potentially retry the prompt</text>
+</g>
+<g class="ngu" style="--d:0.0s">
+<rect x="380" y="190" width="260" height="72" rx="7" fill="#fcebeb" stroke="#a32d2d" stroke-width="1"/>
+<text x="510.0" y="209" font-size="16" fill="#791f1f" text-anchor="middle" dominant-baseline="central">Unused-samples handler</text>
+<text x="510.0" y="229" font-size="14" font-style="italic" fill="#a32d2d" text-anchor="middle" dominant-baseline="central">Retry if prompt has earlier</text>
+<text x="510.0" y="245" font-size="14" font-style="italic" fill="#a32d2d" text-anchor="middle" dominant-baseline="central">attempts, otherwise drop</text>
+</g>
+<g class="ngu" style="--d:0.0s">
+<rect x="380" y="276" width="260" height="56" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+<text x="510.0" y="295" font-size="16" fill="#0c447c" text-anchor="middle" dominant-baseline="central">Save attempt, retry prompt</text>
+<text x="510.0" y="315" font-size="14" font-style="italic" fill="#185fa5" text-anchor="middle" dominant-baseline="central">Dropped once budget is spent</text>
+</g>
+<g class="ngu" style="--d:0.0s">
+<rect x="380" y="476" width="260" height="72" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+<text x="510.0" y="495" font-size="16" fill="#0c447c" text-anchor="middle" dominant-baseline="central">Prune stale attempts</text>
+<text x="510.0" y="515" font-size="14" font-style="italic" fill="#185fa5" text-anchor="middle" dominant-baseline="central">Retry the prompt if the</text>
+<text x="510.0" y="531" font-size="14" font-style="italic" fill="#185fa5" text-anchor="middle" dominant-baseline="central">newest attempt is stale too</text>
+</g>
+<path class="ngu" style="--d:0.25s" d="M510 332 L510 374" fill="none" stroke="#378add" stroke-width="1.4" marker-end="url(#mf-arrow-blue)"/>
+<g class="ngu" style="--d:0.25s">
+<rect x="380" y="378" width="260" height="44" rx="7" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+<text x="510.0" y="400.0" font-size="16" fill="#0c447c" text-anchor="middle" dominant-baseline="central">Buffer of earlier attempts</text>
+</g>
+<path class="ngu" style="--d:0.5s" d="M380 400 L350 400 L350 368 L188 368" fill="none" stroke="#378add" stroke-width="1.4" marker-end="url(#mf-arrow-blue)"/>
+<text class="ngu" style="--d:0.5s" x="290" y="357" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">merge</text>
+<path class="ngu" style="--d:0.5s" d="M510 548 L510 590 L324 590" fill="none" stroke="#378add" stroke-width="1.4" marker-end="url(#mf-arrow-blue)"/>
+<text class="ngu" style="--d:0.5s" x="420" y="579" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">train the rest</text>
+<path class="ngu" style="--d:0.75s" d="M640 304 L670 304 L670 40 L300 40" fill="none" stroke="#378add" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mf-arrow-blue)"/>
+<path class="ngu" style="--d:0.75s" d="M640 226 L670 226" fill="none" stroke="#378add" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path class="ngu" style="--d:0.75s" d="M640 512 L670 512 L670 304" fill="none" stroke="#378add" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text class="ngu" style="--d:0.75s" x="480" y="26" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">never give up on the prompt</text>
+<g class="ngu" style="--d:0.9s"><rect x="40" y="652" width="16" height="12" rx="3" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/><text x="64" y="658" font-size="14" font-style="italic" fill="#555" text-anchor="start" dominant-baseline="central">Added or changed by Never Give Up</text></g>
+</svg>
