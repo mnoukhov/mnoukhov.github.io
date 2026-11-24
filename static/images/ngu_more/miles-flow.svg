@@ -15,7 +15,7 @@
 <path d="M180 176 L180 200" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>
 <g>
 <rect x="40" y="204" width="280" height="44" rx="7" fill="#fffff8" stroke="#555" stroke-width="1"/>
-<text x="180.0" y="226.0" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Any sample failed during generation?</text>
+<text x="180.0" y="226.0" font-size="16" fill="#111" text-anchor="middle" dominant-baseline="central">Sample failed during generation?</text>
 </g>
 <text x="348" y="214" font-size="14" font-style="italic" fill="#555" text-anchor="middle" dominant-baseline="central">yes</text>
 <path d="M320 226 L376 226" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#mf-arrow-ink)"/>

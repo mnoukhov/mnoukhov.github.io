@@ -13,10 +13,10 @@ build:
 I think it takes time to understand your own paper. A year after publishing [SEM](https://arxiv.org/abs/2204.00616), I understood what it was really about.
 {{< /epigraph >}}
 
-I recently released a paper on RL post-training of LLMs introducing the Matthew effect and proposing to solve it with [Never Give Up](https://mnoukhov.github.io/posts/ngu/). As with every paper, I get a lot of interesting links and feedback after releasing it. After letting it settle, I think I understand my own paper better. This post takes another look at my ideas in the paper and finds three cool new connections:
+I recently released a paper on RL post-training of LLMs introducing the Matthew effect and proposing to solve it with [Never Give Up](https://mnoukhov.github.io/posts/ngu/). As with every paper, I get a lot of interesting links and feedback after releasing it. After letting it settle, I think I understand my own paper better. This post takes another look at my ideas in the paper and adds three cool new connections:
 1. The same Matthew effect, in MoEs
 2. A more general formulation of NGU as test-time scaling for RL
-3. A practical implementation of test-time scaling in an RL for LLM library, Miles
+3. An implementation of test-time scaling in a modern post-training library, Miles
 
 Overall, this ended up informing how I implemented NGU in the [Miles](https://github.com/radixark/miles/) library [(PR submitted!)](TODOLINK) and even slightly changed the actual method, to better fit the framework. You don't need to have read my other [blog post](https://mnoukhov.github.io/posts/ngu/)/[paper](https://arxiv.org/abs/2609.13443) to understand this one, but it might make things more interesting.
 
@@ -69,7 +69,7 @@ Given that we're trying to solve harder problems, it makes sense to use more adv
 
 ## Implementing Test-Time Scaling in RL
 
-### New Paradigms for RL
+### New Paradigms for RL Libraries
 
 In implementing NGU in the Miles library, I was trying to find the right coding paradigm for both my method and extensibility for future test-time search methods. At the same time, I wanted a module that could fit into Miles' current data flow with as few changes as possible. 
 
@@ -81,26 +81,23 @@ With these two pieces, we can implement many test-time scaling methods as keepin
 
 ### Current Sample Flow in Miles 
 
-
-First, lets see a simplified view of Miles' current data flow for a prompt and its `$K$` samples
+To see where we can add our new paradigms, lets look at a simplified view of Miles' current data flow for a prompt and its `$K$` samples
 
 {{< figure src="/images/ngu_more/miles-flow.svg" alt="Miles fully-async sample flow: a prompt is submitted to the inference loop, which generates K samples. If any sample failed, the unused-samples handler drops the samples and may retry the prompt; if all samples are wrong, the group is dropped; otherwise it enters the buffer of training batches. In the training loop, a group that is too stale goes to the unused-samples handler, otherwise it is trained on." caption="A simplified view of how fully-async Miles handles a prompt's `$K$` samples" >}}
 
-Miles uses the `unused_samples_handler` to deal with failed completions in one of two scenarios
-- aborted due to various issues
-- completions too stale (old) by the time they get to the trainer
+Miles uses the `unused_samples_handler` to deal with failed completions that were either (1) aborted during generation due to various issues or (2) too stale (old) by the time they get to the trainer.
 
-Both prompt and completions are either thrown out with `drop` or the completions are thrown out and the prompt is retried with `retry`.
+The two possible options for handling these failed prompts and completions is to `drop` both prompt and completions or `retry` the prompt, though completions are still thrown out
 
-For a different failure, when a batch of completions has no GRPO gradient{{< sidenote >}}due to being all-correct, all-incorrect, or missing reward{{< /sidenote >}} Miles just throws them out.
+For our third possible failure, when a batch of completions has no GRPO gradient{{< sidenote >}}due to being all-correct, all-incorrect, or missing reward{{< /sidenote >}} Miles always throws them out.
 
 ### NGU, now in Miles!
 
-Altogether, I implemented NGU in Miles by
+I implement NGU in Miles by inserting our two new paradigms
 1. extending the existing `async_unused_samples_handler` to become a generic `resampling_policy` module for any possible failure of groups: aborted, stale, all-wrong, etc.
-2. treating `never_give_up` as an `unused_samples_handler` that takes `$K$` more samples for a failed group up to some maximum budget `$B$`
+2. making `never_give_up` a type of `unused_samples_handler` that takes `$K$` more samples for an all-wrong group up to some maximum budget `$B$`, instead of just throwing it out
 
-<!-- {{< flowtoggle src="images/ngu_more/miles-ngu-flow.svg" off="Add Never Give Up" on="With Never Give Up" caption="Toggle to see what NGU adds to the Miles sample flow (in blue)" >}} -->
+{{< figure src="/images/ngu_more/miles-flow.svg" toggle="/images/ngu_more/miles-ngu-flow.svg" toggle-off="Standard Miles" toggle-on="Never Give Up" alt="Miles sample flow" toggle-alt="Miles sample flow with Never Give Up: all-wrong groups are saved to a buffer of earlier attempts and the prompt is retried until the budget is spent; earlier attempts merge into kept groups, and stale attempts are pruned before training" caption="Toggle to see what NGU adds to the Miles sample flow (in blue)" >}}
 
 This implementation leads to two important changes to NGU.
 
@@ -126,7 +123,11 @@ You can more or less see that smaller budgets (`$K=8$`) do better early in train
 
 ## Conclusion
 
-Altogether, we have now changed from a one-off method into a generic framework enabling test-time scaling methods for RL. Our method, NGU, no longer increases samples but focuses on reducing a generic inference budget. It still works the same way: reduce compute on easy problems, implicitly reallocate that compute to harder problems. This direction has really only come about by getting great feedback from many people and taking the time to reflect and dig deeper on where I think RL is going. I think the interplay between test-time scaling and RL will be a really interesting research direction. Hopefully this perspective enables future research to implement more advanced test-time scaling methods and allows us to solve ever harder problems.
+I've now changed our one-off NGU method into the beginnings of a generic framework enabling test-time scaling methods for RL. In implementing within our framework, NGU no longer increases samples but focuses on reducing a generic inference budget. It still works the same way: reduce compute on easy problems, implicitly reallocate that compute to harder problems. 
+
+This approach to test-time scaling within RL infra is just the beginning and missing so many things. The interaction between our inference loop and our staleness filtering is still minimal when there could be much more intelligent algorithms that balance the two. In general, I think the interplay between test-time scaling and RL learning efficiency will be a really interesting research direction.
+
+Finally, I'd like to say that this direction has really only come about by getting great feedback from many people. Taking the time to reflect and dig deeper on where I think RL is going combined with actually implementing it in a framework is what pushed the test-time scaling angle. Hopefully this perspective enables future research to implement more advanced test-time scaling methods and allows us to solve ever harder problems.
 
 ### Acknowledgements
 
