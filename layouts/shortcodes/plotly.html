@@ -1,8 +1,7 @@
 {{- /* {{< plotly data="ngu/olmo3_7b_rlzero_math_accuracy" >}} -> data/ngu/olmo3_7b_rlzero_math_accuracy.json
-       Optional "blogToggle": {"labelOff": "...", "labelOn": "...", "traces": [1,3,5]} in the
-       JSON renders a pill (grey + labelOff -> green + labelOn) that toggles Plotly
-       `visible` on those traces. Add toggle="split" to the shortcode for a fixed
-       Initial Model pill plus a pale-green gains toggle.
+       Optional "blogToggle": {"labelOff": "...", "labelOn": "...", "traces": [1,3,5], "color": "#55A868"}
+       in the JSON renders the same slide switch as figure toggle="..." (labels either side,
+       optional on-color) that toggles Plotly `visible` on those traces.
        Optional "blogAnimation": {"label": "Play", "frameDuration": 500,
        "transitionDuration": 300} renders a pill that plays all Plotly frames.
        Add animation-speed="2" to the shortcode to play it at twice the configured speed.
@@ -19,58 +18,15 @@
 {{- $id := printf "plotly-%s-%d" (anchorize $key) .Ordinal -}}
 {{- $toggle := index $fig "blogToggle" -}}
 {{- $animation := index $fig "blogAnimation" -}}
-{{- $splitToggle := and $toggle (eq (.Get "toggle") "split") -}}
 {{- $animationSpeed := .Get "animation-speed" | default 1 -}}
-{{- $assetsLoaded := .Page.Store.Get "plotly-assets-loaded" -}}
-{{- if not $assetsLoaded -}}
-{{- .Page.Store.Set "plotly-assets-loaded" true -}}
-{{- if hugo.IsDevelopment }}
-<script src="/js/plotly-2.35.2.min.js" charset="utf-8"></script>
-{{- else }}
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
-{{- end }}
-<style>
-.plotly-figure{position:relative;margin:1rem 0}
-.plotly-figure .js-plotly-plot,.plotly-figure .svg-container,.plotly-figure .main-svg{max-width:100%}
-/* 54.5455% = 6/11: figures are max-width 55% of the column but paragraphs (and so sidenotes/marginnotes, at 50% of a paragraph) are 60%, so this is the fraction of the figure's own width that lands the caption at the same width as a sidenote */
-.plotly-figure>figcaption{position:absolute;top:var(--plotly-cap-top,0);left:120%;right:auto;float:none;width:54.5455%;max-width:54.5455%;margin-right:0;font-size:1.1rem;line-height:1.3}
-.plotly-toggle{display:flex;align-items:center;justify-content:center;gap:.5em;width:fit-content;max-width:100%;min-width:88px;min-height:44px;box-sizing:border-box;margin:16px auto 0;
-  padding:.7rem 1.1rem;font:inherit;font-size:16px;line-height:1.2;color:#1f2933;
-  background:transparent;border:1px solid #bdbdbd;border-radius:4px;cursor:pointer;
-  -webkit-appearance:none;appearance:none;transition:background .15s,border-color .15s,color .15s}
-.plotly-toggle .plotly-toggle-swatch{flex-shrink:0;width:.85em;height:.85em;border-radius:3px;
-  background:#8c8c8c;transition:background .15s}
-.plotly-toggle[aria-pressed="true"]{background:#3f7d4f;border-color:#356b43;color:#fff}
-.plotly-toggle[aria-pressed="true"] .plotly-toggle-swatch{background:#8fd4a5}
-.plotly-toggle:focus-visible{outline:2px solid #3f7d4f;outline-offset:2px}
-.plotly-toggle-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:16px auto 0}
-.plotly-toggle-group .plotly-toggle{margin:0}
-.plotly-toggle-static:disabled{opacity:1;cursor:default}
-.plotly-toggle-action{background:#e4f3e8;border-color:#8fbc9b;color:#285c37}
-.plotly-toggle-action .plotly-toggle-swatch{background:#8fd4a5}
-.plotly-play-pale-green{background:#e4f3e8;border-color:#8fbc9b;color:#285c37}
-@media screen and (max-width:760px){
-  .plotly-figure>figcaption{position:relative;top:auto;left:auto;right:auto;width:auto;max-width:none;margin-right:0}
-}
-</style>
-{{- end -}}
 <figure class="plotly-figure">
   <div id="{{ $id }}" style="width:100%;"></div>
   {{- with $toggle }}
-  {{- if $splitToggle }}
-  <div class="plotly-toggle-group">
-    <button type="button" class="plotly-toggle plotly-toggle-static" disabled>
-      <span class="plotly-toggle-swatch"></span><span>{{ .labelOff | default "Initial Model" }}</span>
-    </button>
-    <button type="button" class="plotly-toggle plotly-toggle-action" id="{{ $id }}-toggle" aria-pressed="false">
-      <span class="plotly-toggle-swatch"></span><span class="plotly-toggle-label">Show me the gains from RL!</span>
-    </button>
-  </div>
-  {{- else }}
-  <button type="button" class="plotly-toggle" id="{{ $id }}-toggle" aria-pressed="false">
-    <span class="plotly-toggle-swatch"></span><span class="plotly-toggle-label">{{ .labelOff | default .label }}</span>
-  </button>
-  {{- end }}
+  <label class="figtoggle-switch"{{ with .color }} style="--figtoggle-on:{{ . | safeCSS }}"{{ end }}>
+    <span class="figtoggle-label-off">{{ .labelOff | default "Off" }}</span>
+    <input type="checkbox" class="figtoggle-input" role="switch" id="{{ $id }}-toggle">
+    <span class="figtoggle-label-on">{{ .labelOn | default "On" }}</span>
+  </label>
   {{- end }}
   {{- with $animation }}
   <button type="button" class="plotly-toggle plotly-play{{ if eq ($.Get "play-style") "pale-green" }} plotly-play-pale-green{{ end }}" id="{{ $id }}-play" aria-pressed="false">
@@ -149,14 +105,8 @@
     var btn = document.getElementById({{ $id }} + "-toggle");
     if (btn && fig.blogToggle && fig.blogToggle.traces) {
       var t = fig.blogToggle;
-      var labelEl = btn.querySelector(".plotly-toggle-label");
-      btn.addEventListener("click", function () {
-        var on = btn.getAttribute("aria-pressed") !== "true";
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-        if (labelEl) {
-          var offLabel = {{ if $splitToggle }}"Show me the gains from RL!"{{ else }}t.labelOff{{ end }};
-          labelEl.textContent = (on ? t.labelOn : offLabel) || t.label || labelEl.textContent;
-        }
+      btn.addEventListener("change", function () {
+        var on = btn.checked;
         Plotly.restyle(gd, {visible: on}, t.traces);
       });
     }

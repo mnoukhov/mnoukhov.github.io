@@ -477,3 +477,106 @@ body .katex-display > .katex {
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* figure toggle="..." : crossfade between two images with a slide switch */
+.figtoggle-stack {
+  display: grid;
+}
+
+.figtoggle-stack > img {
+  grid-area: 1 / 1;
+  transition: opacity 0.4s ease;
+}
+
+.figtoggle-on,
+figure:has(.figtoggle-input:checked) .figtoggle-off {
+  opacity: 0;
+}
+
+figure:has(.figtoggle-input:checked) .figtoggle-on {
+  opacity: 1;
+}
+
+.figtoggle-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  margin-top: 0.8rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.figtoggle-label-off,
+.figtoggle-label-on {
+  transition: color 0.2s ease;
+}
+
+.figtoggle-label-off {
+  color: #111;
+}
+
+.figtoggle-label-on {
+  color: #aaa;
+}
+
+figure:has(.figtoggle-input:checked) .figtoggle-label-on {
+  color: var(--figtoggle-on, #378add);
+}
+
+figure:has(.figtoggle-input:checked) .figtoggle-label-off {
+  color: #aaa;
+}
+
+/* the checkbox itself, drawn as a pill switch one text-line tall */
+.figtoggle-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 1.8em;
+  height: 1em;
+  margin: 0;
+  border-radius: 0.5em;
+  background: #bdbdbd;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.figtoggle-input::after {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  left: 0.1em;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.figtoggle-input:checked {
+  background: var(--figtoggle-on, #378add);
+}
+
+.figtoggle-input:checked::after {
+  transform: translateX(0.8em);
+}
+
+.figtoggle-input:focus-visible {
+  outline: 2px solid var(--figtoggle-on, #378add);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figtoggle-stack > img,
+  .figtoggle-label-off,
+  .figtoggle-label-on,
+  .figtoggle-input,
+  .figtoggle-input::after {
+    transition: none;
+  }
+}

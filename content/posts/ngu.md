@@ -37,7 +37,7 @@ But this is for math RL on LLMs. What about other domains?
 We evaluate code RL and agentic RL using [Deepcoder](https://pretty-radio-b75.notion.site/DeepCoder-A-Fully-Open-Source-14B-Coder-at-O3-mini-Level-1cf81902c14680b3bee5eb349a512a51) and [DeepSWE](https://pretty-radio-b75.notion.site/DeepSWE-Training-a-Fully-Open-sourced-State-of-the-Art-Coding-Agent-by-Scaling-RL-22281902c1468193aabbe9a8c59bbe33), two nice open-source projects that released models and logs.
 We can use the initial model to split each benchmark into difficulty buckets (Deepseek-R1-Distilled-Qwen-14B on LCBv5) or we can use existing task length/difficulty labels (SWEBench).
 
-{{< plotly data="ngu/matthew_main" toggle="split" caption="">}}
+{{< plotly data="ngu/matthew_main" caption="">}}
 
 The gains from RL are proportional to how easy the problems are. We connect this bias to a similar phenomenon in network science and economics, the *Matthew Effect*{{< sidenote >}}[Merton (1968)](https://www.science.org/doi/10.1126/science.159.3810.56), also see [Wikipedia](https://en.wikipedia.org/wiki/Matthew_effect){{< /sidenote >}}, generally summarized as "the rich get richer". 
 
