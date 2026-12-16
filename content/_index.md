@@ -13,9 +13,15 @@ My research goal is to learn how to use language efficiently and effectively for
 - **[Learning to Solve Hard Problems in RL for LLMs by Never Giving Up](https://arxiv.org/abs/2609.13443)**
     <span class="muted"><em>M Noukhovitch</em>, H Ivison, N Lambert, A Courville</span>
     <span class="muted"> under review · [Code](https://github.com/mnoukhov/never-give-up) · [Blog Post](https://mnoukhov.github.io/posts/ngu) </span>
+- **[Olmicro: Scaling Down to Accelerate the Science of Language Models](https://allenai.org/papers/olmicro)**
+    <span class="muted">Y Samaga, S Malik, M Morgan, J Morrison, T Murray, <em>M Noukhovitch</em>, J Petty, N A Smith, W Merrill</span>
+    <span class="muted"> tech report, Nov 2026 · [Code](https://github.com/allenai/olmicro) · [Models](https://huggingface.co/collections/allenai/olmicro-6afa148b120d5e7cae0286e1) </span>
+- **[Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](https://arxiv.org/abs/2611.41862)**
+    <span class="muted">M Aghajohari*, K Chitsaz*, S Chandar, A Sordoni, <em>M Noukhovitch</em>, A Courville</span>
+    <span class="muted"> preprint · [Code](https://github.com/chandar-lab/Sampler-Replay) · [Blog Post](https://chandar-lab.github.io/Sampler-Replay/) </span>
 - **[On the Limits of Test-Time Compute for Self-Evaluation](https://arxiv.org/abs/2611.00350)**
     <span class="muted">A Buvanesh, K Rouissi, S Yun, J Obando-Ceron, M Moss, S Lavoie, <em>M Noukhovitch</em>, L Charlin, A Courville</span>
-    <span class="muted"> under review · [Code](https://github.com/anirudhb11/scorpio) · [Blog Post](anirudhb11.github.io/blog/scorpio) </span>
+    <span class="muted"> under review · [Code](https://github.com/anirudhb11/scorpio) · [Blog Post](https://anirudhb11.github.io/blog/scorpio) </span>
 - **[Align and Filter: Improving Performance in Asynchronous On-Policy RL](https://arxiv.org/abs/2603.01365)**
     <span class="muted">H Honari, R C Castanyer, M Przystupa, <em>M Noukhovitch</em>, P S Castro, G Berseth</span>
     <span class="muted"> under review </span>
@@ -32,10 +38,10 @@ My research goal is to learn how to use language efficiently and effectively for
 - **[Compositional Discrete Latent Code for High Fidelity, Productive Diffusion Models](https://arxiv.org/abs/2507.12318)**
     <span class="muted">S Lavoie, <em>M Noukhovitch</em>, A Courville</span>
     <span class="muted">NeurIPS 2025 · [Code](https://github.com/lavoiems/DiscreteLatentCode) · [Podcast Discussion](https://www.youtube.com/watch?v=SASq_cteI6s) </span>
-- **[Asynchronous RLHF: Faster and More Efficient Off-Policy RL for Language Models]()**
+- **[Asynchronous RLHF: Faster and More Efficient Off-Policy RL for Language Models](https://arxiv.org/abs/2410.18252)**
     <span class="muted"><em>M Noukhovitch</em>, S Huang, S Xhonneux, A Hosseini, R Agarwal, A Courville</span>
     <span class="muted">ICLR 2025 · [Code](https://github.com/mnoukhov/async_rlhf) · [Recorded Talk](https://www.youtube.com/watch?v=3Tr5rS3uDDs) </span>
-- **[The N+ implementation Details of RLHF with PPO: A Case Study on TL;DR Summarization]()**
+- **[The N+ implementation Details of RLHF with PPO: A Case Study on TL;DR Summarization](https://arxiv.org/abs/2403.17031)**
     <span class="muted">S Huang, <em>M Noukhovitch</em>, A Hosseini, K Rasul, W Wang, L Tunstall</span>
     <span class="muted">CoLM 2024 · [Code](https://github.com/vwxyzjn/summarize_from_feedback_details) </span>
 - **[Learning Multi-Agent Communication with Contrastive Learning](https://openreview.net/forum?id=vZZ4hhniJU)**
@@ -136,7 +142,8 @@ My research goal is to learn how to use language efficiently and effectively for
   Implemented statistical machine learning for pattern detection and classification, optimizing classification effectiveness and inference speed
 
 ## Talks
-- [**Never Give Up**]()
+- [**Never Give Up**](https://docs.google.com/presentation/d/10nInoZdun6Jc-Vz2PXWlZ3xo8VSnpB7an4feoycGWg8/edit?usp=sharing)
+    - Vector Lunch Talk <span class="talk-date">Nov 2026</span>
     - Mila RL Sofa RG <span class="talk-date">Oct 2026</span>
 
 - [**Discrete Latent Code**](https://www.youtube.com/watch?v=SASq_cteI6s)
